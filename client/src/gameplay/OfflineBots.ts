@@ -243,8 +243,8 @@ export class OfflineBotManager {
         if (dist > 1.75) {
           pos.x += dirX * ent.speed * dt;
           pos.z += dirZ * ent.speed * dt;
-          // Menacing shambling gait bob & lean
-          if (ent.visualModel) {
+          // Only apply synthetic gait bob if no skeletal AnimationMixer clip is present
+          if (ent.visualModel && !ent.mixer) {
             ent.visualModel.position.y = -1.05 + Math.abs(Math.sin(ent.animPhase)) * 0.09;
             ent.visualModel.rotation.z = Math.sin(ent.animPhase) * 0.06;
           }
