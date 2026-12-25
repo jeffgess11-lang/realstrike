@@ -14,6 +14,9 @@ export interface OfflineEntity {
   headMesh: THREE.Mesh;
   visualModel?: THREE.Object3D;
   mixer?: THREE.AnimationMixer;
+  runAction?: THREE.AnimationAction;
+  deathAction?: THREE.AnimationAction;
+  deathShowTimer: number;
   muzzleMesh?: THREE.Mesh;
   hp: number;
   maxHp: number;
@@ -46,6 +49,7 @@ export class OfflineBotManager {
   private readonly root = new THREE.Group();
   private readonly gltfLoader = new GLTFLoader();
   private zombieGltf: GLTF | null = null;
+  private playerGltf: GLTF | null = null;
   private mapId: MapId = 'monroe_108_w_elm';
   private waveTransitionTimer = 0;
 
@@ -54,27 +58,34 @@ export class OfflineBotManager {
     private readonly callbacks: OfflineBotCallbacks
   ) {
     scene.add(this.root);
-    void this.preloadZombieModel();
+    void this.preloadModels();
   }
 
-  private async preloadZombieModel(): Promise<void> {
+  private async preloadModels(): Promise<void> {
     try {
       this.zombieGltf = await this.gltfLoader.loadAsync('/models/zombie.glb');
-      // Upgrade any already-spawned zombies with the loaded 3D skin
       for (const ent of this.entities) {
         if (ent.isZombie && !ent.visualModel) {
-          this.attachZombieSkin(ent);
+          this.attachSkin(ent, this.zombieGltf);
         }
       }
     } catch (err) {
       console.warn('[OfflineBotManager] Could not load /models/zombie.glb, using fallback:', err);
     }
+
+    try {
+      this.playerGltf = await this.gltfLoader.loadAsync('/models/player.glb');
+      for (const ent of this.entities) {
+        if (!ent.isZombie && !ent.visualModel) {
+          this.attachSkin(ent, this.playerGltf);
+        }
+      }
+    } catch (err) {
+      console.warn('[OfflineBotManager] Could not load /models/player.glb, using fallback:', err);
+    }
   }
 
-  private attachZombieSkin(ent: OfflineEntity): void {
-    if (!this.zombieGltf) return;
-
-    // Hide fallback primitive meshes while keeping transparent raycast hitboxes active
+  private attachSkin(ent: OfflineEntity, gltf: GLTF): void {
     const invisibleHitMat = new THREE.MeshBasicMaterial({
       transparent: true,
       opacity: 0,
@@ -88,8 +99,7 @@ export class OfflineBotManager {
       }
     }
 
-    const cloned = SkeletonUtils.clone(this.zombieGltf.scene);
-    // Align feet on ground (entity root sits at y = 1.05) and face forward (-Z)
+    const cloned = SkeletonUtils.clone(gltf.scene);
     cloned.position.set(0, -1.05, 0);
     cloned.rotation.y = Math.PI;
     cloned.traverse((obj) => {
@@ -102,11 +112,23 @@ export class OfflineBotManager {
     ent.root.add(cloned);
     ent.visualModel = cloned;
 
-    if (this.zombieGltf.animations && this.zombieGltf.animations.length > 0) {
+    const clips = gltf.animations ?? [];
+    if (clips.length > 0) {
       const mixer = new THREE.AnimationMixer(cloned);
-      const action = mixer.clipAction(this.zombieGltf.animations[0]);
-      action.time = Math.random() * 2;
-      action.play();
+      const runClip = clips.find((c) => /run/i.test(c.name)) ?? clips[0];
+      const deathClip = clips.find((c) => /death/i.test(c.name));
+
+      const runAction = mixer.clipAction(runClip);
+      runAction.time = Math.random() * 2;
+      runAction.play();
+      ent.runAction = runAction;
+
+      if (deathClip) {
+        const deathAction = mixer.clipAction(deathClip);
+        deathAction.setLoop(THREE.LoopOnce, 1);
+        deathAction.clampWhenFinished = true;
+        ent.deathAction = deathAction;
+      }
       ent.mixer = mixer;
     }
   }
@@ -164,8 +186,14 @@ export class OfflineBotManager {
 
     if (ent.hp <= 0) {
       ent.alive = false;
-      ent.root.visible = false;
       this.soloKills++;
+      if (ent.deathAction) {
+        ent.deathShowTimer = 1.85;
+        ent.runAction?.fadeOut(0.12);
+        ent.deathAction.reset().fadeIn(0.1).play();
+      } else {
+        ent.root.visible = false;
+      }
       if (!ent.isZombie) {
         ent.respawnTimer = 3.5;
       }
@@ -218,6 +246,13 @@ export class OfflineBotManager {
       }
 
       if (!ent.alive) {
+        if (ent.deathShowTimer > 0) {
+          ent.deathShowTimer -= dt;
+          ent.mixer?.update(dt);
+          if (ent.deathShowTimer <= 0) {
+            ent.root.visible = false;
+          }
+        }
         if (!ent.isZombie) {
           ent.respawnTimer -= dt;
           if (ent.respawnTimer <= 0) {
@@ -315,7 +350,12 @@ export class OfflineBotManager {
     ent.root.position.set(sp.x, sp.y, sp.z);
     ent.hp = ent.maxHp;
     ent.alive = true;
+    ent.deathShowTimer = 0;
     ent.root.visible = true;
+    if (ent.runAction) {
+      ent.deathAction?.stop();
+      ent.runAction.reset().play();
+    }
     if (!ent.visualModel) {
       (ent.bodyMesh.material as THREE.MeshLambertMaterial).color.setHex(
         ent.isZombie ? 0x365314 : 0xdc2626
@@ -433,6 +473,7 @@ export class OfflineBotManager {
       hp: maxHp,
       maxHp,
       alive: true,
+      deathShowTimer: 0,
       respawnTimer: 0,
       attackCooldown: 1.0 + Math.random(),
       muzzleTimer: 0,
@@ -448,7 +489,9 @@ export class OfflineBotManager {
     headMesh.userData.isHead = true;
 
     if (isZombie && this.zombieGltf) {
-      this.attachZombieSkin(ent);
+      this.attachSkin(ent, this.zombieGltf);
+    } else if (!isZombie && this.playerGltf) {
+      this.attachSkin(ent, this.playerGltf);
     }
 
     this.root.add(group);

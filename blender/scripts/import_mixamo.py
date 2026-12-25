@@ -1,8 +1,8 @@
 """
 Headless Blender Mixamo FBX -> Game-Ready Animated GLB Converter for REALSTRIKE.
-Supports merging a separate Mixamo animation FBX (--anim-fbx) onto a character
-skin FBX (--fbx), strips horizontal root motion on Hips so the character runs
-in place cleanly, normalizes height to 1.85m, and resizes textures to <= 512px
+Supports merging one or more Mixamo animation FBXs (--anim Name:path.fbx) onto a
+character skin FBX (--fbx), strips horizontal root motion on Hips so characters
+animate in place cleanly, normalizes height, and resizes textures to <= 512px
 for iPad 9th/10th Gen WebGL2.
 """
 import argparse
@@ -18,7 +18,12 @@ def parse_args():
     argv = argv[argv.index("--") + 1 :] if "--" in argv else []
     p = argparse.ArgumentParser()
     p.add_argument("--fbx", required=True, help="Character skin FBX")
-    p.add_argument("--anim-fbx", default="", help="Optional Mixamo animation FBX")
+    p.add_argument(
+        "--anim-fbx",
+        action="append",
+        default=[],
+        help="Animation FBX as Name:path.fbx (or path.fbx)",
+    )
     p.add_argument("--out", required=True, help="Output GLB path")
     p.add_argument("--target-height", type=float, default=1.85)
     p.add_argument("--max-tex", type=int, default=512)
@@ -26,8 +31,7 @@ def parse_args():
 
 
 def _strip_root_horizontal_motion(action) -> None:
-    """Keeps vertical hip bounce while removing forward/sideways root drift so
-    the game controller drives world translation cleanly."""
+    """Keeps vertical hip bounce while removing forward/sideways root drift."""
     if not action or not hasattr(action, "fcurves"):
         return
     for fc in action.fcurves:
@@ -57,44 +61,64 @@ def main() -> int:
         print("FAIL: No meshes found in character FBX")
         return 1
 
-    # 2. Optionally import animation FBX and attach its Action to the skin armature
-    anim_frames = 0
-    if args.anim_fbx:
-        existing_actions = set(bpy.data.actions)
-        bpy.ops.import_scene.fbx(
-            filepath=os.path.abspath(args.anim_fbx),
-            automatic_bone_orientation=True,
-        )
-        new_objects = set(bpy.data.objects) - skin_objects
-        new_actions = [a for a in bpy.data.actions if a not in existing_actions]
-        anim_armatures = [o for o in new_objects if o.type == "ARMATURE"]
+    # 2. Import each animation FBX and push it as an NLA track on the skin armature
+    kept_actions = []
+    if args.anim_fbx and skin_armatures:
+        target_arm = skin_armatures[0]
+        if target_arm.animation_data is None:
+            target_arm.animation_data_create()
 
-        chosen_action = None
-        if anim_armatures and anim_armatures[0].animation_data and anim_armatures[0].animation_data.action:
-            chosen_action = anim_armatures[0].animation_data.action
-        elif new_actions:
-            chosen_action = new_actions[0]
-
-        if chosen_action and skin_armatures:
-            chosen_action.name = "ZombieRun"
-            _strip_root_horizontal_motion(chosen_action)
-            target_arm = skin_armatures[0]
-            if target_arm.animation_data is None:
-                target_arm.animation_data_create()
-            target_arm.animation_data.action = chosen_action
-            frame_start, frame_end = chosen_action.frame_range
-            bpy.context.scene.frame_start = int(frame_start)
-            bpy.context.scene.frame_end = int(frame_end)
-            anim_frames = int(frame_end - frame_start)
-
-        # Remove imported temporary animation objects
-        for obj in list(new_objects):
-            bpy.data.objects.remove(obj, do_unlink=True)
-
-        # Remove unused old actions so GLB exports only the running clip
+        # Clear any default pose action from the skin FBX
         for act in list(bpy.data.actions):
-            if act != chosen_action:
-                bpy.data.actions.remove(act)
+            bpy.data.actions.remove(act)
+
+        for idx, spec in enumerate(args.anim_fbx):
+            if ":" in spec and not (len(spec) > 2 and spec[1] == ":"):
+                clip_name, anim_path = spec.split(":", 1)
+            elif ":" in spec and spec.count(":") >= 2:
+                clip_name, anim_path = spec.split(":", 1)
+            else:
+                clip_name = f"Anim_{idx}"
+                anim_path = spec
+
+            existing_objs = set(bpy.data.objects)
+            existing_acts = set(bpy.data.actions)
+            bpy.ops.import_scene.fbx(
+                filepath=os.path.abspath(anim_path),
+                automatic_bone_orientation=True,
+            )
+            new_objects = set(bpy.data.objects) - existing_objs
+            new_actions = [a for a in bpy.data.actions if a not in existing_acts]
+            anim_armatures = [o for o in new_objects if o.type == "ARMATURE"]
+
+            chosen_action = None
+            if (
+                anim_armatures
+                and anim_armatures[0].animation_data
+                and anim_armatures[0].animation_data.action
+            ):
+                chosen_action = anim_armatures[0].animation_data.action
+            elif new_actions:
+                chosen_action = new_actions[0]
+
+            if chosen_action:
+                chosen_action.name = clip_name
+                _strip_root_horizontal_motion(chosen_action)
+                track = target_arm.animation_data.nla_tracks.new()
+                track.name = clip_name
+                start_f = int(chosen_action.frame_range[0])
+                track.strips.new(clip_name, start_f, chosen_action)
+                kept_actions.append(chosen_action)
+
+            for obj in list(new_objects):
+                bpy.data.objects.remove(obj, do_unlink=True)
+
+            for act in list(bpy.data.actions):
+                if act not in kept_actions:
+                    bpy.data.actions.remove(act)
+
+        if kept_actions:
+            target_arm.animation_data.action = kept_actions[0]
 
     # 3. Normalize height to target_height standing on Z=0
     bpy.context.view_layer.update()
@@ -153,6 +177,7 @@ def main() -> int:
         export_yup=True,
         export_skins=True,
         export_animations=True,
+        export_nla_strips=True,
         export_materials="EXPORT",
         export_image_format="AUTO",
     )
@@ -160,13 +185,11 @@ def main() -> int:
     size_bytes = os.path.getsize(args.out) if os.path.exists(args.out) else 0
     report = {
         "fbx": os.path.abspath(args.fbx),
-        "anim_fbx": os.path.abspath(args.anim_fbx) if args.anim_fbx else "",
         "glb": os.path.abspath(args.out),
         "size_bytes": size_bytes,
         "meshes": len(skin_meshes),
         "armatures": len(skin_armatures),
-        "actions": len(bpy.data.actions),
-        "anim_frames": anim_frames,
+        "actions": [a.name for a in bpy.data.actions],
         "triangles": total_tris,
         "resized_textures": resized_imgs,
         "scale_applied": round(scale_factor, 4),
