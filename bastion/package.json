@@ -1,0 +1,16 @@
+{
+  "name": "bastion-mission-control",
+  "version": "1.0.0",
+  "description": "BASTION — Agentic Mission Control & Secure Data Gateway for @Rovo, @Copilot, and Databricks behind a human-in-the-loop Permission Gate",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node server/selfTest.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

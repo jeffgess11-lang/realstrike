@@ -1,0 +1,117 @@
+{
+  "type": "FeatureCollection",
+  "attribution": "© OpenStreetMap contributors (ODbL - https://www.openstreetmap.org/copyright) — Sample Synthetic Test Block",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "way/1001",
+      "properties": { "osm_id": 1001, "highway": "secondary", "name": "Main Street" },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-80.0007, 40.0000],
+          [-79.9993, 40.0000]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1002",
+      "properties": { "osm_id": 1002, "highway": "residential", "name": "Oak Avenue" },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-80.0000, 39.9995],
+          [-80.0000, 40.0005]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1003",
+      "properties": { "osm_id": 1003, "highway": "footway" },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-80.0006, 40.00008],
+          [-79.9994, 40.00008]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/2001",
+      "properties": { "osm_id": 2001, "building": "commercial", "building:levels": "3", "name": "Corner Hall" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-80.00055, 40.00014],
+          [-80.00025, 40.00014],
+          [-80.00025, 40.00034],
+          [-80.00055, 40.00034],
+          [-80.00055, 40.00014]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/2002",
+      "properties": { "osm_id": 2002, "building": "yes", "height": "11m", "name": "Brick Depot" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-79.99985, 40.00014],
+          [-79.99955, 40.00014],
+          [-79.99955, 40.00032],
+          [-79.99985, 40.00032],
+          [-79.99985, 40.00014]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/2003",
+      "properties": { "osm_id": 2003, "building": "residential", "name": "Row House" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-80.00050, 39.99968],
+          [-80.00020, 39.99968],
+          [-80.00020, 39.99988],
+          [-80.00050, 39.99988],
+          [-80.00050, 39.99968]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/3001",
+      "properties": { "osm_id": 3001, "amenity": "parking" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-79.99985, 39.99966],
+          [-79.99952, 39.99966],
+          [-79.99952, 39.99990],
+          [-79.99985, 39.99990],
+          [-79.99985, 39.99966]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/4001",
+      "properties": { "osm_id": 4001, "leisure": "park", "name": "Town Green" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-80.00055, 40.00038],
+          [-80.00015, 40.00038],
+          [-80.00015, 40.00052],
+          [-80.00055, 40.00052],
+          [-80.00055, 40.00038]
+        ]]
+      }
+    }
+  ]
+}

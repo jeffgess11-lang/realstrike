@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>REALSTRIKE</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #0a0c10;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        color: #f0f4f8;
+        touch-action: none;
+      }
+      #app {
+        position: fixed;
+        inset: 0;
+      }
+      #hud-overlay {
+        position: fixed;
+        top: max(12px, env(safe-area-inset-top));
+        left: max(12px, env(safe-area-inset-left));
+        z-index: 10;
+        background: rgba(10, 12, 16, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 8px;
+        padding: 8px 12px;
+        font-size: 12px;
+        line-height: 1.45;
+        pointer-events: none;
+      }
+      #top-right-controls {
+        position: fixed;
+        top: max(12px, env(safe-area-inset-top));
+        right: max(12px, env(safe-area-inset-right));
+        z-index: 25;
+        display: flex;
+        gap: 8px;
+      }
+      .hud-btn {
+        background: rgba(15, 23, 42, 0.85);
+        color: #f8fafc;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 8px;
+        padding: 10px 12px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      #ammo-hud {
+        position: fixed;
+        bottom: max(16px, env(safe-area-inset-bottom));
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 10;
+        background: rgba(10, 12, 16, 0.78);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 8px;
+        padding: 8px 16px;
+        font-size: 16px;
+        font-weight: 700;
+        pointer-events: none;
+        white-space: nowrap;
+      }
+      #crosshair {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        width: 6px;
+        height: 6px;
+        margin: -3px 0 0 -3px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
+        pointer-events: none;
+        z-index: 10;
+      }
+      #hitmarker {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        width: 22px;
+        height: 22px;
+        margin: -11px 0 0 -11px;
+        border: 2px solid #facc15;
+        transform: rotate(45deg);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 11;
+        transition: opacity 0.08s ease-out;
+      }
+      #play-prompt {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: rgba(10, 12, 16, 0.55);
+        cursor: pointer;
+      }
+      #play-prompt .card {
+        background: rgba(15, 23, 42, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 12px;
+        padding: 22px 28px;
+        text-align: center;
+        max-width: 390px;
+      }
+      #play-prompt h2 {
+        margin-bottom: 8px;
+        font-size: 22px;
+      }
+      #play-prompt p {
+        font-size: 13px;
+        color: #cbd5e1;
+        line-height: 1.5;
+      }
+      #portrait-warning {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: rgba(10, 12, 16, 0.94);
+        text-align: center;
+        padding: 24px;
+        font-size: 18px;
+        font-weight: 600;
+      }
+      @media (pointer: coarse) and (orientation: portrait) {
+        #portrait-warning {
+          display: flex;
+        }
+      }
+      .badge-ok {
+        color: #4ade80;
+        font-weight: 600;
+      }
+      .badge-warn {
+        color: #facc15;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="hud-overlay">
+      <div><strong>REALSTRIKE</strong> — v1.0 Ready</div>
+      <div id="webgl-status">WebGL2: Checking...</div>
+      <div id="server-status">Server: Checking...</div>
+      <div id="fps-status">FPS: --</div>
+    </div>
+    <div id="top-right-controls">
+      <button id="btn-loadout" class="hud-btn" type="button">Loadout</button>
+      <button id="btn-scoreboard" class="hud-btn" type="button">Scores</button>
+      <button id="btn-lobby" class="hud-btn" type="button">Menu</button>
+      <button id="btn-settings" class="hud-btn" type="button">Controls</button>
+    </div>
+    <div id="ammo-hud">M4A1 Tactical: 30 / 120</div>
+    <div id="crosshair"></div>
+    <div id="hitmarker"></div>
+    <div id="play-prompt">
+      <div class="card">
+        <h2>Click to Play</h2>
+        <p>
+          WASD: Move &bull; Shift: Sprint &bull; Space: Jump &bull; Tab: Scoreboard<br />
+          C / Ctrl: Crouch &amp; Slide &bull; R: Reload &bull; Q: Swap &bull; I: Inspect<br />
+          Left Click: Shoot &bull; Right Click: ADS &bull; L: Loadout &bull; O: Controls
+        </p>
+      </div>
+    </div>
+    <div id="portrait-warning">
+      Please rotate your iPad or device to Landscape orientation to play REALSTRIKE.
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

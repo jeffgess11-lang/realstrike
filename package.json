@@ -1,0 +1,19 @@
+{
+  "name": "realstrike",
+  "version": "0.1.0",
+  "private": true,
+  "description": "REALSTRIKE - Browser-based multiplayer FPS optimized for iPad 9th/10th Gen",
+  "workspaces": [
+    "shared",
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev:client": "npm --workspace=client run dev",
+    "dev:server": "npm --workspace=server run dev",
+    "build": "npm --workspace=shared run build && npm --workspace=client run build && npm --workspace=server run build",
+    "typecheck": "npm --workspace=shared run typecheck && npm --workspace=client run typecheck && npm --workspace=server run typecheck",
+    "setup_check": "node setup_check.mjs",
+    "build_map": "node build_map.mjs"
+  }
+}

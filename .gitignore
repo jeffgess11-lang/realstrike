@@ -1,0 +1,6 @@
+node_modules/
+**/dist/
+blender/projects/*.blend1
+blender/osm_cache/*_raw.json
+.DS_Store
+*.log

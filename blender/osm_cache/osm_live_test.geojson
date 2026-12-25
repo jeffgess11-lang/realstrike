@@ -1,0 +1,1243 @@
+{
+  "type": "FeatureCollection",
+  "attribution": "© OpenStreetMap contributors (ODbL - https://www.openstreetmap.org/copyright)",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "way/5670600",
+      "properties": {
+        "osm_id": 5670600,
+        "access:lanes": "yes|no",
+        "bus:lanes": "yes|designated",
+        "foot": "designated",
+        "hgv": "designated",
+        "highway": "primary",
+        "lanes": "4",
+        "lanes:bus": "2",
+        "lit": "yes",
+        "maxspeed": "25 mph",
+        "name": "West 34th Street",
+        "name:ru": "Западная 34-я стрит",
+        "oneway": "no",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q110049",
+        "wikipedia": "en:34th Street (Manhattan)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -73.9849473,
+            40.7486189
+          ],
+          [
+            -73.9874153,
+            40.7496595
+          ],
+          [
+            -73.9876472,
+            40.7497588
+          ],
+          [
+            -73.9877463,
+            40.7498011
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/5671442",
+      "properties": {
+        "osm_id": 5671442,
+        "highway": "residential",
+        "maxspeed": "25 mph",
+        "name": "West 33rd Street",
+        "name:ru": "Западная 33-я стрит",
+        "oneway": "yes",
+        "sidewalk:both": "separate"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -73.9850381,
+            40.747774
+          ],
+          [
+            -73.9851724,
+            40.7478306
+          ],
+          [
+            -73.9879356,
+            40.748996
+          ],
+          [
+            -73.9880169,
+            40.7490303
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/34633854",
+      "properties": {
+        "osm_id": 34633854,
+        "3dmr": "106",
+        "addr:city": "New York",
+        "addr:housenumber": "350",
+        "addr:postcode": "10118",
+        "addr:state": "NY",
+        "addr:street": "5th Avenue",
+        "architect": "Shreve, Lamb & Harmon",
+        "architect:wikidata": "Q5188433",
+        "building": "office",
+        "building:architecture": "art_deco",
+        "building:colour": "beige",
+        "building:levels": "102",
+        "building:use": "office",
+        "check_date": "2026-05-21",
+        "construction_date": "1930-1931",
+        "ele": "15",
+        "gnis:feature_id": "949654",
+        "height": "443.2",
+        "heritage": "2",
+        "heritage:operator": "nrhp",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/8/84/Atop_the_Rock_(8721964134).jpg",
+        "landmark": "12",
+        "name": "Empire State Building",
+        "name:en": "Empire State Building",
+        "name:es": "Edificio Empire State",
+        "name:he": "בניין אמפייר סטייט",
+        "name:hi": "एम्पायर स्टेट बिल्डिंग",
+        "name:ko": "엠파이어 스테이트 빌딩",
+        "name:ru": "Эмпайр-Стейт-Билдинг",
+        "name:uk": "Емпайр-Стейт-Білдінг",
+        "name:zh": "帝国大厦",
+        "nycdoitt:bin": "1015862",
+        "office": "yes",
+        "opening_hours": "Mo-Su 09:00-24:00",
+        "phone": "+1-212-736-3100",
+        "short_name": "ESB",
+        "start_date": "1931",
+        "tourism": "attraction",
+        "website": "https://www.esbnyc.com/explore",
+        "wheelchair": "yes",
+        "wikidata": "Q9188",
+        "wikimedia_commons": "Category:Empire State Building",
+        "wikipedia": "en:Empire State Building"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.9865012,
+              40.748491
+            ],
+            [
+              -73.9851602,
+              40.7479255
+            ],
+            [
+              -73.9848166,
+              40.7483931
+            ],
+            [
+              -73.9861574,
+              40.7489585
+            ],
+            [
+              -73.9863252,
+              40.7487301
+            ],
+            [
+              -73.9863554,
+              40.748689
+            ],
+            [
+              -73.9864839,
+              40.7485145
+            ],
+            [
+              -73.9865012,
+              40.748491
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/195743343",
+      "properties": {
+        "osm_id": 195743343,
+        "hgv": "no",
+        "highway": "secondary",
+        "lanes": "4",
+        "maxspeed": "25 mph",
+        "name": "5th Avenue",
+        "name:en": "5th Avenue",
+        "name:ru": "5-я авеню",
+        "oneway": "yes",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q109858",
+        "wikipedia": "en:Fifth Avenue"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -73.9845455,
+            40.7484537
+          ],
+          [
+            -73.9846181,
+            40.7483515
+          ],
+          [
+            -73.984995,
+            40.7478331
+          ],
+          [
+            -73.9850381,
+            40.747774
+          ],
+          [
+            -73.9850837,
+            40.7477111
+          ],
+          [
+            -73.9852412,
+            40.7474946
+          ],
+          [
+            -73.9854489,
+            40.7472091
+          ],
+          [
+            -73.9854903,
+            40.747152
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/265260933",
+      "properties": {
+        "osm_id": 265260933,
+        "building": "yes",
+        "height": "48.4",
+        "nycdoitt:bin": "1083631"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.9857626,
+              40.7476421
+            ],
+            [
+              -73.9858352,
+              40.7476727
+            ],
+            [
+              -73.985992,
+              40.7474577
+            ],
+            [
+              -73.9861539,
+              40.747526
+            ],
+            [
+              -73.9861451,
+              40.747538
+            ],
+            [
+              -73.9860377,
+              40.7476853
+            ],
+            [
+              -73.9859877,
+              40.7476642
+            ],
+            [
+              -73.9859319,
+              40.7477407
+            ],
+            [
+              -73.9859229,
+              40.7477369
+            ],
+            [
+              -73.9858945,
+              40.7477759
+            ],
+            [
+              -73.9861907,
+              40.7479009
+            ],
+            [
+              -73.986237,
+              40.7478375
+            ],
+            [
+              -73.9863912,
+              40.7476261
+            ],
+            [
+              -73.9864703,
+              40.7476594
+            ],
+            [
+              -73.9864171,
+              40.7477323
+            ],
+            [
+              -73.9862975,
+              40.7478964
+            ],
+            [
+              -73.9863186,
+              40.7479053
+            ],
+            [
+              -73.9862902,
+              40.7479442
+            ],
+            [
+              -73.9863475,
+              40.7479684
+            ],
+            [
+              -73.9862044,
+              40.7481646
+            ],
+            [
+              -73.9855752,
+              40.7478992
+            ],
+            [
+              -73.9857626,
+              40.7476421
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/265260941",
+      "properties": {
+        "osm_id": 265260941,
+        "addr:housenumber": "349",
+        "addr:postcode": "10016",
+        "addr:street": "5th Avenue",
+        "building": "yes",
+        "height": "33.1",
+        "nycdoitt:bin": "1017096"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.9842798,
+              40.7479744
+            ],
+            [
+              -73.9845928,
+              40.748109
+            ],
+            [
+              -73.9844886,
+              40.7482493
+            ],
+            [
+              -73.9841755,
+              40.7481148
+            ],
+            [
+              -73.9841807,
+              40.7481077
+            ],
+            [
+              -73.9842798,
+              40.7479744
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/265260944",
+      "properties": {
+        "osm_id": 265260944,
+        "building": "office",
+        "height": "62.3",
+        "nycdoitt:bin": "1017075"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.9843726,
+              40.7478495
+            ],
+            [
+              -73.9843856,
+              40.7478551
+            ],
+            [
+              -73.9844326,
+              40.7477917
+            ],
+            [
+              -73.9847327,
+              40.7479207
+            ],
+            [
+              -73.9845928,
+              40.748109
+            ],
+            [
+              -73.9842798,
+              40.7479744
+            ],
+            [
+              -73.9843726,
+              40.7478495
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/265301697",
+      "properties": {
+        "osm_id": 265301697,
+        "addr:housenumber": "1",
+        "addr:postcode": "10001",
+        "addr:street": "West 34th Street",
+        "building": "yes",
+        "height": "47.3",
+        "nycdoitt:bin": "1015876"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.984935,
+              40.748779
+            ],
+            [
+              -73.9849448,
+              40.7487831
+            ],
+            [
+              -73.9849596,
+              40.7487627
+            ],
+            [
+              -73.9851087,
+              40.7488252
+            ],
+            [
+              -73.9851058,
+              40.7488293
+            ],
+            [
+              -73.9850184,
+              40.7489499
+            ],
+            [
+              -73.9849637,
+              40.748927
+            ],
+            [
+              -73.9848674,
+              40.74906
+            ],
+            [
+              -73.9847631,
+              40.7490163
+            ],
+            [
+              -73.984935,
+              40.748779
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/265301727",
+      "properties": {
+        "osm_id": 265301727,
+        "addr:housenumber": "11",
+        "addr:postcode": "10001",
+        "addr:street": "West 34th Street",
+        "building": "yes",
+        "height": "22.8",
+        "nycdoitt:bin": "1015875"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.9855801,
+              40.7490187
+            ],
+            [
+              -73.9856616,
+              40.7490529
+            ],
+            [
+              -73.9854546,
+              40.7493388
+            ],
+            [
+              -73.9854369,
+              40.7493632
+            ],
+            [
+              -73.9853554,
+              40.749329
+            ],
+            [
+              -73.985575,
+              40.7490258
+            ],
+            [
+              -73.9855801,
+              40.7490187
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/265301802",
+      "properties": {
+        "osm_id": 265301802,
+        "addr:housenumber": "15",
+        "addr:postcode": "10001",
+        "addr:street": "West 34th Street",
+        "building": "yes",
+        "height": "33.2",
+        "nycdoitt:bin": "1015874"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.9856616,
+              40.7490529
+            ],
+            [
+              -73.9858209,
+              40.7491196
+            ],
+            [
+              -73.9858145,
+              40.7491283
+            ],
+            [
+              -73.9856194,
+              40.7493978
+            ],
+            [
+              -73.9855496,
+              40.7493685
+            ],
+            [
+              -73.9855441,
+              40.7493763
+            ],
+            [
+              -73.9854546,
+              40.7493388
+            ],
+            [
+              -73.9856616,
+              40.7490529
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/265301911",
+      "properties": {
+        "osm_id": 265301911,
+        "building": "office",
+        "height": "52.8",
+        "nycdoitt:bin": "1015877"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.9847238,
+              40.7490069
+            ],
+            [
+              -73.9847206,
+              40.7490113
+            ],
+            [
+              -73.9846238,
+              40.7489707
+            ],
+            [
+              -73.9844398,
+              40.7488936
+            ],
+            [
+              -73.9846334,
+              40.7486261
+            ],
+            [
+              -73.9849596,
+              40.7487627
+            ],
+            [
+              -73.9849448,
+              40.7487831
+            ],
+            [
+              -73.984935,
+              40.748779
+            ],
+            [
+              -73.9847631,
+              40.7490163
+            ],
+            [
+              -73.9847592,
+              40.7490217
+            ],
+            [
+              -73.9847238,
+              40.7490069
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/265302166",
+      "properties": {
+        "osm_id": 265302166,
+        "building": "yes",
+        "height": "49.7",
+        "nycdoitt:bin": "1015878"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.9846238,
+              40.7489707
+            ],
+            [
+              -73.9845884,
+              40.7490196
+            ],
+            [
+              -73.9847462,
+              40.7490857
+            ],
+            [
+              -73.9847692,
+              40.7490539
+            ],
+            [
+              -73.9849027,
+              40.7491097
+            ],
+            [
+              -73.9847667,
+              40.7492975
+            ],
+            [
+              -73.9842914,
+              40.7490985
+            ],
+            [
+              -73.9844398,
+              40.7488936
+            ],
+            [
+              -73.9846238,
+              40.7489707
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/265302171",
+      "properties": {
+        "osm_id": 265302171,
+        "building": "yes",
+        "height": "47.2",
+        "nycdoitt:bin": "1082920"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.9851058,
+              40.7488293
+            ],
+            [
+              -73.985575,
+              40.7490258
+            ],
+            [
+              -73.9853554,
+              40.749329
+            ],
+            [
+              -73.9854369,
+              40.7493632
+            ],
+            [
+              -73.9855548,
+              40.7494125
+            ],
+            [
+              -73.9854353,
+              40.7495776
+            ],
+            [
+              -73.9847667,
+              40.7492975
+            ],
+            [
+              -73.9849027,
+              40.7491097
+            ],
+            [
+              -73.9850184,
+              40.7489499
+            ],
+            [
+              -73.9851058,
+              40.7488293
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/420904659",
+      "properties": {
+        "osm_id": 420904659,
+        "access:lanes:backward": "yes|no",
+        "access:lanes:forward": "yes|no",
+        "bus:lanes:backward": "yes|designated",
+        "bus:lanes:forward": "yes|designated",
+        "hgv": "designated",
+        "highway": "primary",
+        "lanes": "4",
+        "lanes:bus": "2",
+        "lit": "yes",
+        "maxspeed": "25 mph",
+        "name": "East 34th Street",
+        "name:ru": "Восточная 34-я стрит",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q110049",
+        "wikipedia": "en:34th Street (Manhattan)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -73.9834428,
+            40.7479728
+          ],
+          [
+            -73.9837483,
+            40.7481167
+          ],
+          [
+            -73.9844327,
+            40.7484061
+          ],
+          [
+            -73.9845455,
+            40.7484537
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/458166892",
+      "properties": {
+        "osm_id": 458166892,
+        "access:lanes": "yes|yes|yes|no|no",
+        "bus:lanes": "yes|yes|yes|designated|designated",
+        "hgv": "no",
+        "highway": "secondary",
+        "lanes": "5",
+        "lanes:bus": "2",
+        "lit": "yes",
+        "maxspeed": "25 mph",
+        "name": "5th Avenue",
+        "name:en": "5th Avenue",
+        "name:ru": "5-я авеню",
+        "oneway": "yes",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q109858",
+        "wikipedia": "en:Fifth Avenue"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -73.9836173,
+            40.7497277
+          ],
+          [
+            -73.9836653,
+            40.7496616
+          ],
+          [
+            -73.984028,
+            40.7491628
+          ],
+          [
+            -73.9840705,
+            40.7491045
+          ],
+          [
+            -73.9841077,
+            40.7490528
+          ],
+          [
+            -73.984488,
+            40.7485303
+          ],
+          [
+            -73.9845455,
+            40.7484537
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/833665295",
+      "properties": {
+        "osm_id": 833665295,
+        "footway": "sidewalk",
+        "highway": "footway",
+        "lit": "yes"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -73.9845505,
+            40.7483221
+          ],
+          [
+            -73.9845097,
+            40.7483059
+          ],
+          [
+            -73.9831316,
+            40.7477268
+          ],
+          [
+            -73.9830924,
+            40.7477245
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/833665300",
+      "properties": {
+        "osm_id": 833665300,
+        "footway": "sidewalk",
+        "highway": "footway",
+        "lit": "yes",
+        "surface": "concrete"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -73.9877082,
+            40.7496755
+          ],
+          [
+            -73.9876746,
+            40.7496611
+          ],
+          [
+            -73.9875456,
+            40.7496059
+          ],
+          [
+            -73.984755,
+            40.7484108
+          ],
+          [
+            -73.9847234,
+            40.7483973
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/833665310",
+      "properties": {
+        "osm_id": 833665310,
+        "crossing": "traffic_signals",
+        "crossing:island": "no",
+        "crossing:markings": "zebra",
+        "footway": "crossing",
+        "highway": "footway",
+        "surface": "asphalt",
+        "tactile_paving": "no"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -73.9847234,
+            40.7483973
+          ],
+          [
+            -73.9846181,
+            40.7483515
+          ],
+          [
+            -73.9845505,
+            40.7483221
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/833665340",
+      "properties": {
+        "osm_id": 833665340,
+        "footway": "sidewalk",
+        "highway": "footway"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -73.9847366,
+            40.7484366
+          ],
+          [
+            -73.984755,
+            40.7484108
+          ],
+          [
+            -73.9851287,
+            40.7478898
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/873366693",
+      "properties": {
+        "osm_id": 873366693,
+        "crossing": "traffic_signals",
+        "crossing:island": "no",
+        "crossing:markings": "zebra",
+        "footway": "crossing",
+        "highway": "footway",
+        "surface": "asphalt",
+        "tactile_paving": "no"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -73.9844146,
+            40.7484991
+          ],
+          [
+            -73.984488,
+            40.7485303
+          ],
+          [
+            -73.9845978,
+            40.7485769
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1088325196",
+      "properties": {
+        "osm_id": 1088325196,
+        "access": "yes",
+        "access:lanes:backward": "yes|no|yes",
+        "access:lanes:forward": "yes|no",
+        "bus:lanes:backward": "yes|designated|yes",
+        "bus:lanes:forward": "yes|designated",
+        "foot": "designated",
+        "hgv": "designated",
+        "highway": "primary",
+        "lanes": "5",
+        "lanes:backward": "3",
+        "lanes:bus": "2",
+        "lanes:forward": "2",
+        "lit": "yes",
+        "maxspeed": "25 mph",
+        "name": "West 34th Street",
+        "name:ru": "Западная 34-я стрит",
+        "oneway": "no",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "turn:lanes:backward": "||right",
+        "wikidata": "Q110049",
+        "wikipedia": "en:34th Street (Manhattan)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -73.9845455,
+            40.7484537
+          ],
+          [
+            -73.9846794,
+            40.7485082
+          ],
+          [
+            -73.9849473,
+            40.7486189
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1088336832",
+      "properties": {
+        "osm_id": 1088336832,
+        "footway": "sidewalk",
+        "highway": "footway"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -73.9848923,
+            40.7477895
+          ],
+          [
+            -73.9845097,
+            40.7483059
+          ],
+          [
+            -73.9844881,
+            40.7483351
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1088336833",
+      "properties": {
+        "osm_id": 1088336833,
+        "crossing": "traffic_signals",
+        "crossing:island": "no",
+        "crossing:markings": "zebra",
+        "footway": "crossing",
+        "highway": "footway",
+        "surface": "asphalt",
+        "tactile_paving": "no"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -73.9846328,
+            40.7485695
+          ],
+          [
+            -73.9846794,
+            40.7485082
+          ],
+          [
+            -73.9847366,
+            40.7484366
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1121932371",
+      "properties": {
+        "osm_id": 1121932371,
+        "footway": "sidewalk",
+        "highway": "footway",
+        "lit": "yes",
+        "surface": "concrete"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -73.9875924,
+            40.7498354
+          ],
+          [
+            -73.9875651,
+            40.7498243
+          ],
+          [
+            -73.9869399,
+            40.749569
+          ],
+          [
+            -73.9846202,
+            40.7485864
+          ],
+          [
+            -73.9845978,
+            40.7485769
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1121932374",
+      "properties": {
+        "osm_id": 1121932374,
+        "footway": "sidewalk",
+        "highway": "footway"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -73.9851287,
+            40.7478898
+          ],
+          [
+            -73.987823,
+            40.7490203
+          ],
+          [
+            -73.9879301,
+            40.7490652
+          ],
+          [
+            -73.9879548,
+            40.7490756
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1121932429",
+      "properties": {
+        "osm_id": 1121932429,
+        "footway": "sidewalk",
+        "highway": "footway"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -73.9879686,
+            40.7489308
+          ],
+          [
+            -73.9879439,
+            40.7489203
+          ],
+          [
+            -73.9879043,
+            40.7489196
+          ],
+          [
+            -73.9878853,
+            40.7489115
+          ],
+          [
+            -73.9852185,
+            40.7477683
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1138592887",
+      "properties": {
+        "osm_id": 1138592887,
+        "footway": "sidewalk",
+        "highway": "footway",
+        "surface": "concrete"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -73.9846328,
+            40.7485695
+          ],
+          [
+            -73.9846202,
+            40.7485864
+          ],
+          [
+            -73.9842365,
+            40.7491005
+          ],
+          [
+            -73.9842128,
+            40.7491035
+          ]
+        ]
+      }
+    }
+  ]
+}

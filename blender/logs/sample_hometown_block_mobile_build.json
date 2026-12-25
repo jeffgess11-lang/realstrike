@@ -1,0 +1,41 @@
+{
+  "map": "sample_hometown_block",
+  "origin": {
+    "lat": 40.00001,
+    "lon": -80.0
+  },
+  "counts": {
+    "roads": 2,
+    "parking": 1,
+    "parks": 1,
+    "water": 0,
+    "sidewalks": 1,
+    "buildings": 3,
+    "approximated_heights": 1
+  },
+  "optimization": {
+    "profile": "mobile",
+    "triangles": 58,
+    "max_triangles_budget": 45000,
+    "within_budget": true,
+    "visual_mesh_objects": 11,
+    "materials": 9,
+    "lods_created": 3
+  },
+  "export": {
+    "path": "C:\\Users\\Jeffery\\Documents\\realstrike\\blender\\exports\\sample_hometown_block_mobile.glb",
+    "profile": "mobile",
+    "size_bytes": 14396
+  },
+  "validation": {
+    "valid": true,
+    "path": "C:\\Users\\Jeffery\\Documents\\realstrike\\blender\\exports\\sample_hometown_block_mobile.glb",
+    "size_bytes": 14396,
+    "meshes": 11,
+    "materials": 9,
+    "nodes": 11,
+    "max_extent_m": 169.39
+  },
+  "blend_path": "C:\\Users\\Jeffery\\Documents\\realstrike\\blender\\projects\\sample_hometown_block.blend",
+  "collision_path": "C:\\Users\\Jeffery\\Documents\\realstrike\\blender\\exports\\sample_hometown_block_collision.json"
+}

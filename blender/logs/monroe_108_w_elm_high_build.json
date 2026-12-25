@@ -1,0 +1,51 @@
+{
+  "map": "monroe_108_w_elm",
+  "origin": {
+    "lat": 41.91870185,
+    "lon": -83.3978781
+  },
+  "counts": {
+    "roads": 54,
+    "auto_sidewalks": 30,
+    "parking": 8,
+    "parks": 1,
+    "tennis_courts": 2,
+    "playgrounds": 1,
+    "water": 0,
+    "waterways": 2,
+    "sidewalks": 11,
+    "buildings": 59,
+    "approximated_heights": 59,
+    "trees": 64,
+    "lamps": 28,
+    "cars": 10,
+    "buses": 0,
+    "benches": 0,
+    "planters": 3
+  },
+  "optimization": {
+    "profile": "high",
+    "triangles": 9952,
+    "max_triangles_budget": 150000,
+    "within_budget": true,
+    "visual_mesh_objects": 351,
+    "materials": 29,
+    "lods_created": 66
+  },
+  "export": {
+    "path": "C:\\Users\\Jeffery\\Documents\\realstrike\\blender\\exports\\monroe_108_w_elm_high.glb",
+    "profile": "high",
+    "size_bytes": 1676468
+  },
+  "validation": {
+    "valid": true,
+    "path": "C:\\Users\\Jeffery\\Documents\\realstrike\\blender\\exports\\monroe_108_w_elm_high.glb",
+    "size_bytes": 1676468,
+    "meshes": 285,
+    "materials": 29,
+    "nodes": 285,
+    "max_extent_m": 717.77
+  },
+  "blend_path": "C:\\Users\\Jeffery\\Documents\\realstrike\\blender\\projects\\monroe_108_w_elm.blend",
+  "collision_path": "C:\\Users\\Jeffery\\Documents\\realstrike\\blender\\exports\\monroe_108_w_elm_collision.json"
+}

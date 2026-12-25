@@ -1,0 +1,6 @@
+{
+  "name": "example_hometown_map",
+  "bbox_south_west_north_east": "40.0000,-80.0010,40.0015,-79.9990",
+  "profile": "mobile",
+  "notes": "Place user-supplied photos/measurements in blender/references/<name>/"
+}

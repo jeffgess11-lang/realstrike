@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BASTION — Agentic Mission Control // Secure Data Gateway</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app" class="bastion-shell">
+    <!-- Panic Freeze Banner (shown only when Kill Switch engaged) -->
+    <div id="panic-banner" class="panic-banner hidden">
+      <div class="panic-banner-inner">
+        <span class="panic-dot"></span>
+        <strong>KILL SWITCH / PANIC FREEZE ENGAGED</strong> — All active agent loops halted, pending approvals rejected, and Databricks execution locked.
+      </div>
+      <button id="btn-rearm-banner" class="btn-rearm-sm">Re-Arm BASTION</button>
+    </div>
+
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-row-1">
+        <div class="brand-block">
+          <!-- Hexagonal Shield SVG Logo -->
+          <svg class="brand-logo" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M22 3L38 11.5V24.5C38 33.2 31.1 39.2 22 42C12.9 39.2 6 33.2 6 24.5V11.5L22 3Z" fill="#0d1824" stroke="#22d3ee" stroke-width="2"/>
+            <path d="M22 8L33 13.8V23.8C33 30.1 28.2 34.6 22 36.8C15.8 34.6 11 30.1 11 23.8V13.8L22 8Z" fill="#132536" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.2"/>
+            <path d="M22 13V32M15 18L22 14L29 18M15 24L22 28L29 24" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div>
+            <div class="brand-title">BASTION</div>
+            <div class="brand-subtitle">AGENTIC MISSION CONTROL // SECURE DATA GATEWAY</div>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <!-- Mock Mode Toggle -->
+          <label class="mock-pill" id="mock-pill" title="Toggle local zero-credential Mock Mode">
+            <div class="mock-pill-text">
+              <span class="mock-pill-label" id="mock-mode-label">MOCK MODE: ACTIVE</span>
+              <span class="mock-pill-sub" id="mock-mode-sub">(Local Sandbox)</span>
+            </div>
+            <input type="checkbox" id="toggle-mock-mode" checked />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+
+          <!-- Kill Switch / Panic Freeze -->
+          <button id="btn-kill-switch" class="btn-kill-switch" title="Immediately halt agents, reject pending queue, and lock Databricks">
+            <span class="kill-icon">⏻</span>
+            <span id="kill-switch-label">KILL SWITCH</span>
+          </button>
+
+          <!-- Search / Cmd+K -->
+          <button id="btn-search-palette" class="search-trigger" title="Open Command Palette (Ctrl+K / ⌘K)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span>Search</span>
+            <kbd>⌘K</kbd>
+          </button>
+
+          <!-- API / Settings Modal -->
+          <button id="btn-open-settings" class="icon-btn" title="API & Provider-Agnostic Settings">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+
+          <!-- Operator Badge -->
+          <div class="operator-pill">
+            <span class="operator-avatar">A</span>
+            <span>Admin</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs + Connection Status Pills -->
+      <div class="header-row-2">
+        <nav class="nav-tabs" role="tablist">
+          <button class="nav-tab active" data-tab="workspace">Workspace</button>
+          <button class="nav-tab" data-tab="queue">
+            Approval Queue <span id="nav-queue-badge" class="tab-badge">1</span>
+          </button>
+          <button class="nav-tab" data-tab="rules">Agent Rules</button>
+          <button class="nav-tab" data-tab="audit">Audit Logs</button>
+          <button class="nav-tab" data-tab="connections">Connections</button>
+        </nav>
+
+        <div class="status-pills" id="connection-pills">
+          <div class="status-pill ok" id="pill-rovo">
+            <span class="status-dot"></span> Rovo: <strong>Connected</strong>
+          </div>
+          <div class="status-pill ok" id="pill-copilot">
+            <span class="status-dot cyan"></span> Copilot: <strong>Active</strong>
+          </div>
+          <div class="status-pill ok" id="pill-databricks">
+            <span class="status-dot amber"></span> Databricks: <strong>Secure</strong>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-content">
+      <!-- TAB 1: WORKSPACE (3-Column Command Center) -->
+      <section id="tab-workspace" class="tab-panel active workspace-grid">
+        <!-- LEFT PANEL: Agent Router & Repositories -->
+        <aside class="panel left-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">AGENT ROUTER &amp; REPOSITORIES</h2>
+          </div>
+
+          <div class="panel-section">
+            <div class="section-label">ROUTED AGENTS</div>
+            <div class="agent-list" id="agent-list">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <div class="section-label">DATABRICKS WORKSPACES</div>
+            <div class="workspace-list" id="workspace-list">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <div class="panel-section guardrails-section">
+            <div class="section-label">SECURITY GUARDRAILS</div>
+            <ul class="guardrails-list" id="guardrails-list">
+              <li><span class="check-box">✓</span> Human-in-the-Loop Enforced</li>
+              <li><span class="check-box">✓</span> SELECT Queries Only (Read-Only)</li>
+              <li><span class="check-box">✓</span> Auto-Limit: 100 Rows</li>
+              <li><span class="check-box">✓</span> SQL Sanitizer: Active</li>
+              <li><span class="check-box" id="guardrail-pii-check">✓</span> <span id="guardrail-pii-label">PII Auto-Masking: Active</span></li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- CENTER PANEL: Orchestration & Chat Stream -->
+        <section class="panel center-panel">
+          <div class="panel-header center-header">
+            <div>
+              <h2 class="panel-title">ORCHESTRATION &amp; CHAT STREAM</h2>
+              <div class="panel-subtitle" id="session-subtitle">AGENTIC WORKSPACE // SESSION #048</div>
+            </div>
+            <div class="quick-playbooks">
+              <button class="chip-btn" data-playbook="/churn-check">/churn-check</button>
+              <button class="chip-btn" data-playbook="/blocker-triage">/blocker-triage</button>
+              <button class="chip-btn" data-playbook="/weekly-exec-brief">/weekly-exec-brief</button>
+            </div>
+          </div>
+
+          <!-- Agent Handoff Visualizer Strip -->
+          <div class="handoff-strip" id="handoff-strip">
+            <!-- Rendered dynamically by JS -->
+          </div>
+
+          <!-- Threaded Chat Stream -->
+          <div class="chat-stream" id="chat-stream">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Bottom Prompt Input Bar -->
+          <form class="chat-input-bar" id="chat-form">
+            <div class="mention-strip">
+              <span class="mention-hint">Route:</span>
+              <button type="button" class="mention-chip" data-insert="@Rovo ">@Rovo</button>
+              <button type="button" class="mention-chip" data-insert="@Copilot ">@Copilot</button>
+              <button type="button" class="mention-chip" data-insert="@Orchestrator ">@Orchestrator</button>
+              <span class="mention-sep">|</span>
+              <button type="button" class="mention-chip danger-chip" data-insert="DROP TABLE gold_sales.q4_churn_metrics;" title="Test Hard SQL Sanitizer">Test Blocked SQL</button>
+            </div>
+            <div class="input-row">
+              <input
+                type="text"
+                id="chat-input"
+                class="chat-input"
+                placeholder="Ask BASTION, @agent, or /playbook... (Press ⌘K / Ctrl+K)"
+                autocomplete="off"
+              />
+              <button type="submit" id="btn-send-chat" class="btn-send" title="Send prompt">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- RIGHT PANEL: BASTION Permission Gate -->
+        <aside class="panel gate-panel" id="gate-panel">
+          <div class="gate-header">
+            <svg class="gate-shield" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="#0d2638"/>
+              <path d="M12 6v12" stroke="#38bdf8" stroke-width="1.5"/>
+            </svg>
+            <h2 class="gate-title">BASTION PERMISSION GATE</h2>
+          </div>
+
+          <div id="gate-body" class="gate-body">
+            <!-- Rendered dynamically by JS -->
+          </div>
+
+          <!-- Collapsible Audit Log Preview -->
+          <div class="audit-preview-box">
+            <div class="audit-preview-header">
+              <button type="button" id="btn-toggle-audit-preview" class="audit-preview-toggle">
+                <span>AUDIT LOG PREVIEW</span>
+                <span id="audit-chevron">▾</span>
+              </button>
+              <div class="export-mini-group">
+                <a href="/api/audit/export/json" class="mini-export-btn" download>JSON</a>
+                <a href="/api/audit/export/csv" class="mini-export-btn" download>CSV</a>
+              </div>
+            </div>
+            <div id="audit-preview-list" class="audit-preview-list">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- TAB 2: APPROVAL QUEUE -->
+      <section id="tab-queue" class="tab-panel single-panel-view">
+        <div class="view-header">
+          <div>
+            <h2>APPROVAL QUEUE</h2>
+            <p class="muted">Every Databricks query generated by @Rovo, @Copilot, or @Orchestrator pauses here until explicitly approved by a human operator.</p>
+          </div>
+          <div class="view-actions">
+            <span id="queue-summary-pill" class="badge badge-amber">1 Pending</span>
+          </div>
+        </div>
+        <div id="queue-list" class="queue-grid"></div>
+      </section>
+
+      <!-- TAB 3: AGENT RULES -->
+      <section id="tab-rules" class="tab-panel single-panel-view">
+        <div class="view-header">
+          <div>
+            <h2>AGENT RULES, SQL SANITIZER &amp; PLAYBOOKS</h2>
+            <p class="muted">Hard backend security guardrails enforced independently of any AI model.</p>
+          </div>
+        </div>
+        <div class="rules-grid">
+          <!-- Live SQL Sanitizer Tester -->
+          <div class="card">
+            <h3>Hard SQL Sanitizer — Live Policy Tester</h3>
+            <p class="muted small">Test any SQL statement against BASTION's read-only parser, destructive keyword blocker, and automatic LIMIT 100 enforcer.</p>
+            <textarea id="sanitizer-test-input" class="sql-textarea" rows="4">DELETE FROM gold_sales.q4_churn_metrics WHERE region = 'North America';</textarea>
+            <div class="row-between mt-10">
+              <div class="sample-sql-btns">
+                <button type="button" class="chip-btn" data-sample="SELECT customer_id, account_name FROM gold_sales.q4_churn_metrics LIMIT 500;">Test LIMIT 500 Cap</button>
+                <button type="button" class="chip-btn" data-sample="SELECT * FROM prod_gold.analytics; DROP TABLE prod_gold.analytics;">Test Stacked Query</button>
+                <button type="button" class="chip-btn" data-sample="SELECT * FROM gold_sales.q4_churn_metrics WHERE 1=1">Test Suspicious</button>
+              </div>
+              <button type="button" id="btn-run-sanitizer-test" class="btn-cyan">Evaluate SQL</button>
+            </div>
+            <div id="sanitizer-test-output" class="sanitizer-test-output mt-10"></div>
+          </div>
+
+          <!-- PII Auto-Masking Configuration -->
+          <div class="card">
+            <div class="row-between">
+              <h3>PII / Sensitive Column Auto-Masking</h3>
+              <label class="inline-switch">
+                <input type="checkbox" id="toggle-pii-masking" checked />
+                <span>Active</span>
+              </label>
+            </div>
+            <p class="muted small">Backend post-processor masks matching column names before query results ever reach the browser.</p>
+            <div id="pii-columns-chips" class="chips-wrap mt-10"></div>
+            <form id="add-pii-form" class="inline-form mt-10">
+              <input type="text" id="new-pii-col" class="text-input" placeholder="Add sensitive column (e.g. credit_card)" />
+              <button type="submit" class="btn-cyan">Add Rule</button>
+            </form>
+          </div>
+
+          <!-- Reusable Playbooks -->
+          <div class="card span-2">
+            <h3>Deterministic Reusable Playbooks (Slash Commands)</h3>
+            <p class="muted small">Multi-step workflows that orchestrate Jira / M365 / Databricks and pause cleanly at the Permission Gate.</p>
+            <div id="playbooks-grid" class="playbooks-grid mt-10"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: AUDIT LOGS -->
+      <section id="tab-audit" class="tab-panel single-panel-view">
+        <div class="view-header">
+          <div>
+            <h2>TAMPER-EVIDENT AUDIT LEDGER</h2>
+            <p class="muted">SHA-256 hash-chained log of every intercepted query, manual edit, approval, denial, and Kill Switch event.</p>
+          </div>
+          <div class="view-actions">
+            <span id="audit-integrity-badge" class="badge badge-safe">CHAIN VERIFIED</span>
+            <button id="btn-verify-chain" class="btn-outline">Verify Hash Chain</button>
+            <a href="/api/audit/export/json" class="btn-cyan" download>Export JSON</a>
+            <a href="/api/audit/export/csv" class="btn-outline" download>Export CSV</a>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Timestamp</th>
+                <th>Requester</th>
+                <th>Agent</th>
+                <th>Target Table</th>
+                <th>Decision</th>
+                <th>Edited</th>
+                <th>Rows</th>
+                <th>SQL</th>
+                <th>SHA-256 Hash</th>
+              </tr>
+            </thead>
+            <tbody id="audit-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 5: CONNECTIONS -->
+      <section id="tab-connections" class="tab-panel single-panel-view">
+        <div class="view-header">
+          <div>
+            <h2>CONNECTIONS &amp; LAKEHOUSE CATALOG</h2>
+            <p class="muted">Provider-agnostic agent connectors, read-only Databricks SQL Warehouses, and table schemas.</p>
+          </div>
+          <div class="view-actions">
+            <button id="btn-conn-settings" class="btn-cyan">Configure Endpoints</button>
+          </div>
+        </div>
+        <div id="connections-cards" class="connections-grid"></div>
+        <h3 class="mt-20 mb-10">Databricks Lakehouse Tables (Read-Only Catalog)</h3>
+        <div id="catalog-grid" class="catalog-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- API / SETTINGS MODAL -->
+  <div id="settings-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>API &amp; Provider-Agnostic Gateway Settings</h3>
+        <button class="modal-close" data-close-modal="settings-modal">✕</button>
+      </div>
+      <form id="settings-form" class="modal-body">
+        <p class="muted small">
+          BASTION abstracts all model calls behind <code>runAgent(prompt, agentType, context)</code>. Leave Mock Mode ON for instant zero-credential sandbox execution, or connect any OpenAI-compatible or local LLM endpoint.
+        </p>
+        <div class="form-grid">
+          <label class="form-field">
+            <span>LLM Base URL (OpenAI-Compatible / Ollama / vLLM)</span>
+            <input type="text" id="cfg-base-url" class="text-input" placeholder="https://api.openai.com/v1" />
+          </label>
+          <label class="form-field">
+            <span>Model Name</span>
+            <input type="text" id="cfg-model" class="text-input" placeholder="gpt-4o-mini" />
+          </label>
+          <label class="form-field">
+            <span>API Key (Optional in Mock Mode)</span>
+            <input type="password" id="cfg-api-key" class="text-input" placeholder="sk-... (stored in memory only)" />
+          </label>
+          <label class="form-field">
+            <span>Databricks Host</span>
+            <input type="text" id="cfg-dbx-host" class="text-input" placeholder="https://workspace.cloud.databricks.com" />
+          </label>
+          <label class="form-field">
+            <span>Atlassian / Rovo Endpoint</span>
+            <input type="text" id="cfg-rovo-url" class="text-input" placeholder="https://your-org.atlassian.net" />
+          </label>
+          <label class="form-field">
+            <span>Microsoft 365 / Copilot Endpoint</span>
+            <input type="text" id="cfg-copilot-url" class="text-input" placeholder="https://graph.microsoft.com/v1.0" />
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-outline" data-close-modal="settings-modal">Cancel</button>
+          <button type="submit" class="btn-emerald">Save Gateway Settings</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- COMMAND PALETTE MODAL (Cmd/Ctrl+K) -->
+  <div id="palette-modal" class="modal-backdrop hidden">
+    <div class="modal-card palette-card">
+      <div class="palette-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="palette-input" class="palette-input" placeholder="Type a playbook, @agent, or tab name..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div id="palette-results" class="palette-results"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

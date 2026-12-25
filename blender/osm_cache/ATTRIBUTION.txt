@@ -1,0 +1,11 @@
+OpenStreetMap Data Attribution & Licensing
+
+All geographic map data imported via OpenStreetMap / Overpass API is:
+© OpenStreetMap contributors
+Licensed under the Open Database License (ODbL) 1.0:
+https://www.openstreetmap.org/copyright
+
+Requirements:
+- Keep this attribution notice in game credits and map metadata.
+- Do not scrape or import Google Street View imagery or protected geometry.
+- Any building facade details, roofs, or interiors reconstructed from user-supplied photos or measurements are separate creative assets and clearly distinguished from OSM base footprints.
