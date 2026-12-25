@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { type MapId, MAPS, type Vec3 } from '@realstrike/shared';
 
 export type SoloMode = 'practice' | 'bots' | 'zombies';
@@ -10,6 +12,8 @@ export interface OfflineEntity {
   root: THREE.Group;
   bodyMesh: THREE.Mesh;
   headMesh: THREE.Mesh;
+  visualModel?: THREE.Object3D;
+  mixer?: THREE.AnimationMixer;
   muzzleMesh?: THREE.Mesh;
   hp: number;
   maxHp: number;
@@ -21,6 +25,7 @@ export interface OfflineEntity {
   strafeDir: number;
   strafeTimer: number;
   speed: number;
+  animPhase: number;
 }
 
 export interface OfflineBotCallbacks {
@@ -39,6 +44,8 @@ export class OfflineBotManager {
   public readonly hitMeshes: THREE.Object3D[] = [];
 
   private readonly root = new THREE.Group();
+  private readonly gltfLoader = new GLTFLoader();
+  private zombieGltf: GLTF | null = null;
   private mapId: MapId = 'monroe_108_w_elm';
   private waveTransitionTimer = 0;
 
@@ -47,6 +54,61 @@ export class OfflineBotManager {
     private readonly callbacks: OfflineBotCallbacks
   ) {
     scene.add(this.root);
+    void this.preloadZombieModel();
+  }
+
+  private async preloadZombieModel(): Promise<void> {
+    try {
+      this.zombieGltf = await this.gltfLoader.loadAsync('/models/zombie.glb');
+      // Upgrade any already-spawned zombies with the loaded 3D skin
+      for (const ent of this.entities) {
+        if (ent.isZombie && !ent.visualModel) {
+          this.attachZombieSkin(ent);
+        }
+      }
+    } catch (err) {
+      console.warn('[OfflineBotManager] Could not load /models/zombie.glb, using fallback:', err);
+    }
+  }
+
+  private attachZombieSkin(ent: OfflineEntity): void {
+    if (!this.zombieGltf) return;
+
+    // Hide fallback primitive meshes while keeping transparent raycast hitboxes active
+    const invisibleHitMat = new THREE.MeshBasicMaterial({
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+    });
+    ent.bodyMesh.material = invisibleHitMat;
+    ent.headMesh.material = invisibleHitMat;
+    for (const child of [...ent.root.children]) {
+      if (child.userData.isFallbackDecor) {
+        ent.root.remove(child);
+      }
+    }
+
+    const cloned = SkeletonUtils.clone(this.zombieGltf.scene);
+    // Align feet on ground (entity root sits at y = 1.05) and face forward (-Z)
+    cloned.position.set(0, -1.05, 0);
+    cloned.rotation.y = Math.PI;
+    cloned.traverse((obj) => {
+      if ((obj as THREE.Mesh).isMesh) {
+        const m = obj as THREE.Mesh;
+        m.frustumCulled = true;
+      }
+    });
+
+    ent.root.add(cloned);
+    ent.visualModel = cloned;
+
+    if (this.zombieGltf.animations && this.zombieGltf.animations.length > 0) {
+      const mixer = new THREE.AnimationMixer(cloned);
+      const action = mixer.clipAction(this.zombieGltf.animations[0]);
+      action.time = Math.random() * 2;
+      action.play();
+      ent.mixer = mixer;
+    }
   }
 
   public start(mode: SoloMode, mapId: MapId): void {
@@ -92,8 +154,13 @@ export class OfflineBotManager {
     const isHeadshot = Boolean(mesh.userData.isHead);
     const dmg = Math.round(isHeadshot ? baseDamage * headshotMult : baseDamage);
     ent.hp = Math.max(0, ent.hp - dmg);
-    ent.flashTimer = 0.08;
-    (ent.bodyMesh.material as THREE.MeshLambertMaterial).color.setHex(0xffffff);
+    ent.flashTimer = 0.09;
+
+    if (!ent.visualModel) {
+      (ent.bodyMesh.material as THREE.MeshLambertMaterial).color.setHex(0xffffff);
+    } else {
+      ent.visualModel.scale.set(1.06, 0.96, 1.06);
+    }
 
     if (ent.hp <= 0) {
       ent.alive = false;
@@ -128,12 +195,20 @@ export class OfflineBotManager {
     }
 
     for (const ent of this.entities) {
+      if (ent.mixer && ent.alive) {
+        ent.mixer.update(dt);
+      }
+
       if (ent.flashTimer > 0) {
         ent.flashTimer -= dt;
         if (ent.flashTimer <= 0 && ent.alive) {
-          (ent.bodyMesh.material as THREE.MeshLambertMaterial).color.setHex(
-            ent.isZombie ? 0x365314 : 0xdc2626
-          );
+          if (!ent.visualModel) {
+            (ent.bodyMesh.material as THREE.MeshLambertMaterial).color.setHex(
+              ent.isZombie ? 0x365314 : 0xdc2626
+            );
+          } else {
+            ent.visualModel.scale.set(1, 1, 1);
+          }
         }
       }
 
@@ -161,14 +236,18 @@ export class OfflineBotManager {
       const dirX = dx / dist;
       const dirZ = dz / dist;
 
-      // Face player
       ent.root.rotation.y = Math.atan2(dx, dz) + Math.PI;
 
       if (ent.isZombie) {
-        // Zombies sprint directly toward player and melee swipe up close
+        ent.animPhase += dt * ent.speed * 2.4;
         if (dist > 1.75) {
           pos.x += dirX * ent.speed * dt;
           pos.z += dirZ * ent.speed * dt;
+          // Menacing shambling gait bob & lean
+          if (ent.visualModel) {
+            ent.visualModel.position.y = -1.05 + Math.abs(Math.sin(ent.animPhase)) * 0.09;
+            ent.visualModel.rotation.z = Math.sin(ent.animPhase) * 0.06;
+          }
         }
         ent.attackCooldown -= dt;
         if (dist <= 2.25 && ent.attackCooldown <= 0) {
@@ -176,7 +255,6 @@ export class OfflineBotManager {
           this.callbacks.onPlayerDamaged(18);
         }
       } else {
-        // Tactical AI bot: approach to ~18m, strafe, and fire bursts
         ent.strafeTimer -= dt;
         if (ent.strafeTimer <= 0) {
           ent.strafeTimer = 1.2 + Math.random() * 1.4;
@@ -205,7 +283,6 @@ export class OfflineBotManager {
             ent.muzzleMesh.visible = true;
             ent.muzzleTimer = 0.06;
           }
-          // Distance-scaled hit probability so bots feel fair and responsive
           const hitChance = Math.max(0.15, 0.45 - dist * 0.007);
           if (Math.random() < hitChance) {
             this.callbacks.onPlayerDamaged(11);
@@ -213,7 +290,6 @@ export class OfflineBotManager {
         }
       }
 
-      // Clamp to playable map bounds
       pos.x = Math.max(bounds.minX + 2, Math.min(bounds.maxX - 2, pos.x));
       pos.z = Math.max(bounds.minZ + 2, Math.min(bounds.maxZ - 2, pos.z));
     }
@@ -240,9 +316,11 @@ export class OfflineBotManager {
     ent.hp = ent.maxHp;
     ent.alive = true;
     ent.root.visible = true;
-    (ent.bodyMesh.material as THREE.MeshLambertMaterial).color.setHex(
-      ent.isZombie ? 0x365314 : 0xdc2626
-    );
+    if (!ent.visualModel) {
+      (ent.bodyMesh.material as THREE.MeshLambertMaterial).color.setHex(
+        ent.isZombie ? 0x365314 : 0xdc2626
+      );
+    }
   }
 
   private spawnBotSquad(count: number): void {
@@ -268,7 +346,8 @@ export class OfflineBotManager {
     this.entities.length = 0;
     this.hitMeshes.length = 0;
 
-    const count = Math.min(18, 5 + waveNum * 2);
+    // Cap active high-detail zombies at 12 for smooth iPad 9th Gen WebGL2 FPS
+    const count = Math.min(12, 4 + waveNum * 2);
     const maxHp = 75 + (waveNum - 1) * 18;
     const speed = Math.min(7.8, 3.8 + (waveNum - 1) * 0.45);
     const spawns = MAPS[this.mapId].spawns;
@@ -313,25 +392,19 @@ export class OfflineBotManager {
       new THREE.BoxGeometry(0.44, 0.44, 0.44),
       new THREE.MeshLambertMaterial({ color: isZombie ? 0x65a30d : 0xf1c27d })
     );
-    headMesh.position.y = 0.72;
+    headMesh.position.y = 0.62;
     group.add(headMesh);
 
     let muzzleMesh: THREE.Mesh | undefined;
     if (isZombie) {
-      // Glowing red eyes + outstretched zombie arms
       const eyeMat = new THREE.MeshBasicMaterial({ color: 0xff2222 });
       const eyeL = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.06, 0.06), eyeMat);
-      eyeL.position.set(-0.1, 0.76, -0.22);
+      eyeL.position.set(-0.1, 0.66, -0.22);
+      eyeL.userData.isFallbackDecor = true;
       const eyeR = eyeL.clone();
       eyeR.position.x = 0.1;
+      eyeR.userData.isFallbackDecor = true;
       group.add(eyeL, eyeR);
-
-      const armMat = new THREE.MeshLambertMaterial({ color: 0x4d7c0f });
-      const armL = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.18, 0.65), armMat);
-      armL.position.set(-0.46, 0.25, -0.35);
-      const armR = armL.clone();
-      armR.position.x = 0.46;
-      group.add(armL, armR);
     } else {
       const gun = new THREE.Mesh(
         new THREE.BoxGeometry(0.1, 0.12, 0.65),
@@ -367,11 +440,16 @@ export class OfflineBotManager {
       strafeDir: 1,
       strafeTimer: 1.2,
       speed,
+      animPhase: Math.random() * Math.PI * 2,
     };
 
     bodyMesh.userData.botRef = ent;
     headMesh.userData.botRef = ent;
     headMesh.userData.isHead = true;
+
+    if (isZombie && this.zombieGltf) {
+      this.attachZombieSkin(ent);
+    }
 
     this.root.add(group);
     this.hitMeshes.push(bodyMesh, headMesh);
